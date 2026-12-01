@@ -17,9 +17,9 @@ import SwiftUI
 
 // The picture for each move. These are emoji, so they are just text.
 // TRY: Change these to other emoji to give the game a new theme.
-let rockEmoji: String = "😈"
-let paperEmoji: String = "👻"
-let scissorsEmoji: String = "🎃"
+let rockEmoji: String = "🎅"
+let paperEmoji: String = "☃️"
+let scissorsEmoji: String = "🎁"
 
 // The game itself: what it remembers, what it shows on the screen,
 // and what it does when you click a button.
@@ -54,10 +54,10 @@ struct RockPaperScissorsView: View {
         VStack(spacing: 24) {
             
             // The title at the top of the screen.
-            Text("Who is gone win Halloween")
+            Text("Who is gone win Chrismas")
                 .font(.largeTitle)
                 .bold()
-                .foregroundStyle(Color.orange)
+                .foregroundStyle(Color.blue)
             // Shrink the title a little if it does not fit on one line.
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
@@ -78,7 +78,7 @@ struct RockPaperScissorsView: View {
                 
                 Text("vs")
                     .font(.title)
-                    .foregroundStyle(Color.orange)
+                    .foregroundStyle(Color.blue)
                 
                 VStack(spacing: 8) {
                     Label("Computer", systemImage: "desktopcomputer")
@@ -91,7 +91,7 @@ struct RockPaperScissorsView: View {
                 .frame(maxWidth: .infinity)
             }
             .padding(.vertical)
-            .background(Color.orange.opacity(0.15))
+            .background(Color.blue.opacity(0.15))
             .clipShape(RoundedRectangle(cornerRadius: 24))
             
             // The result of the round.
@@ -105,7 +105,7 @@ struct RockPaperScissorsView: View {
             // The code inside the braces runs when that button is clicked.
             Text("Choose your move")
                 .font(.headline)
-                .foregroundStyle(Color.orange)
+                .foregroundStyle(Color.blue)
             
             HStack(spacing: 12) {
                 Button {
@@ -114,7 +114,7 @@ struct RockPaperScissorsView: View {
                     VStack {
                         Text(rockEmoji)
                             .font(.system(size: 44))
-                        Text("Devil")
+                        Text("Santa")
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -125,7 +125,7 @@ struct RockPaperScissorsView: View {
                     VStack {
                         Text(paperEmoji)
                             .font(.system(size: 44))
-                        Text("Ghost")
+                        Text("Snowmann")
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -136,7 +136,7 @@ struct RockPaperScissorsView: View {
                     VStack {
                         Text(scissorsEmoji)
                             .font(.system(size: 44))
-                        Text("Pumpkin")
+                        Text("Present")
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -146,7 +146,7 @@ struct RockPaperScissorsView: View {
             .buttonStyle(.bordered)
             .font(.headline)
             // TRY: Change teal to another colour. Change it in the title and the moves box too.
-            .tint(Color.orange)
+            .tint(Color.blue)
             
             if gameOver {
                 Button("Play Again") {
@@ -163,17 +163,17 @@ struct RockPaperScissorsView: View {
                     result = "Choose your move!"
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(Color.orange)
+                .tint(Color.blue)
             }
             
             
-            Text("Rounds played: \(roundsPlayed)/3")
+            Text("Rounds played: \(roundsPlayed)/5")
                 .font(.headline)
-                .foregroundStyle(Color.orange)
+                .foregroundStyle(Color.blue)
             
             Text("You: \(playerWins)  |  Computer: \(computerWins)")
                 .font(.headline)
-                .foregroundStyle(Color.orange)
+                .foregroundStyle(Color.blue)
             
             
         }
@@ -188,7 +188,7 @@ struct RockPaperScissorsView: View {
     
     // The player picked rock.
     func chooseRock() {
-        playerMove = "Rock"
+        playerMove = "Santa"
         playerEmoji = rockEmoji
         playRound()
     }
@@ -196,7 +196,7 @@ struct RockPaperScissorsView: View {
 
     // The player picked paper.
     func choosePaper() {
-        playerMove = "Paper"
+        playerMove = "Snowmann"
         playerEmoji = paperEmoji
         playRound()
     }
@@ -204,7 +204,7 @@ struct RockPaperScissorsView: View {
 
     // The player picked scissors.
     func chooseScissors() {
-        playerMove = "Scissors"
+        playerMove = "Present"
         playerEmoji = scissorsEmoji
         playRound()
     }
@@ -217,20 +217,19 @@ struct RockPaperScissorsView: View {
         let randomNumber: Int = Int.random(in: 1...3)
         
         if randomNumber == 1 {
-            computerMove = "Rock"
+            computerMove = "Santa"
             computerEmoji = rockEmoji
         } else if randomNumber == 2 {
-            computerMove = "Paper"
+            computerMove = "Snowmann"
             computerEmoji = paperEmoji
         } else {
-            computerMove = "Scissors"
+            computerMove = "Present"
             computerEmoji = scissorsEmoji
         }
     }
     
             // Play one round: the computer picks, then we decide who won.
                 func playRound() {
-                    guard !gameOver else { return }
 
                     chooseComputerMove()
                     roundsPlayed += 1
@@ -249,13 +248,13 @@ struct RockPaperScissorsView: View {
                         computerWins += 1
                     }
 
-                    if roundsPlayed == 3 {
+                    if roundsPlayed == 5 {
                         gameOver = true
 
                         if playerWins > computerWins {
-                            result = "You win Halloween and are the ruler!"
+                            result = "You are the new Santa Claus!"
                         } else if computerWins > playerWins {
-                            result = "The computer is now the new ruler of Halloween!"
+                            result = "The Computer is now Santa Claus!"
                         } else {
                             result = "The game ends in a tie!"
                         }
